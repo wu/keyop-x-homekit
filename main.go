@@ -73,8 +73,8 @@ func (p *HomekitPlugin) Initialize() error {
 
 func (p *HomekitPlugin) tempHandler(msg core.Message) error {
 	logger := p.deps.MustGetLogger()
-	// According to x/temp/service.go, msg.Metric contains TempF by default?
-	// Actually x/temp/service.go sets Metric to TempF.
+	// According to services/temp/service.go, msg.Metric contains TempF by default?
+	// Actually services/temp/service.go sets Metric to TempF.
 	// HomeKit expects Celsius.
 
 	tempC := (msg.Metric - 32) * 5 / 9
